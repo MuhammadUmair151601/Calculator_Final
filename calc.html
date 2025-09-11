@@ -14,7 +14,7 @@
           <input type="text" name="display" id="result" readonly>
         </div>
         <div class="btns">
-          <input type="button" value="AC" onclick="">
+          <input type="button" value="AC" onclick="clearDisplay()">
           <input type="button" value="DE">
           <input type="button" value="." onclick="addToDisplay('.')">
           <input type="button" value="/">
@@ -49,6 +49,10 @@
     let currentvalue ='';
     function addToDisplay(num){
       currentvalue += num;
+      document.getElementById("result").value=currentvalue;
+    }
+    function clearDisplay(){
+      let currentvalue=""
       document.getElementById("result").value=currentvalue;
     }
    </script>
