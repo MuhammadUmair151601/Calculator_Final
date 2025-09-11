@@ -17,30 +17,30 @@
           <input type="button" value="AC" onclick="clearDisplay()">
           <input type="button" value="DE">
           <input type="button" value="." onclick="addToDisplay('.')">
-          <input type="button" value="/">
+          <input type="button" value="/" onclick="addToDisplay('/')">
         </div>
         <div class="btns">
-          <input type="button" value="7">
-          <input type="button" value="8">
-          <input type="button" value="9">
-          <input type="button" value="*">
+          <input type="button" value="7" onclick="addToDisplay('7')">
+          <input type="button" value="8" onclick="addToDisplay('8')">
+          <input type="button" value="9" onclick="addToDisplay('9')">
+          <input type="button" value="*" onclick="addToDisplay('*')">
         </div>
         <div class="btns">
-          <input type="button" value="4">
-          <input type="button" value="5">
-          <input type="button" value="6">
-          <input type="button" value="-">
+          <input type="button" value="4" onclick="addToDisplay('4')">
+          <input type="button" value="5" onclick="addToDisplay('5')">
+          <input type="button" value="6" onclick="addToDisplay('6')">
+          <input type="button" value="-" onclick="addToDisplay('-')">
         </div>
         <div class="btns">
-          <input type="button" value="1">
-          <input type="button" value="2">
-          <input type="button" value="3">
-          <input type="button" value="+">
+          <input type="button" value="1" onclick="addToDisplay('1')">
+          <input type="button" value="2" onclick="addToDisplay('2')">
+          <input type="button" value="3" onclick="addToDisplay('3')">
+          <input type="button" value="+" onclick="addToDisplay('+')">
         </div>
          <div class="btns">
-          <input type="button" value="0">
-          <input type="button" value="00">
-          <input type="button" value="=" id="equal">
+          <input type="button" value="0" onclick="addToDisplay('0')">
+          <input type="button" value="00"onclick="addToDisplay('00')">
+          <input type="button" value="=" id="equal" onclick="calulateResult()">
         </div>
       </form>
     </div>
@@ -52,8 +52,16 @@
       document.getElementById("result").value=currentvalue;
     }
     function clearDisplay(){
-      let currentvalue=""
+      let currentvalue=" "
       document.getElementById("result").value=currentvalue;
+    }
+    function calulateResult(){
+      if(currentvalue !== ""){
+      currentvalue = eval(currentvalue)
+      document.getElementById("result").value=currentvalue;
+      } else{
+        document.getElementById("result").value="error"
+      }
     }
    </script>
 </body>
